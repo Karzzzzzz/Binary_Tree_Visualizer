@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌳 Perfect Binary Tree</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-project-diagram"></i>
+                <h1>Binary Tree Visualizer</h1>
+            </div>
+            <div class="header-controls">
+                <div class="quick-insert">
+                    <input type="number" id="nodeValue" placeholder="Enter value" min="1" max="999">
+                    <button id="insertBtn" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Insert
+                    </button>
+                    <button id="deleteBtn" class="btn btn-danger">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Panel -->
+            <div class="left-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-tree"></i> Tree Controls</h3>
+                    <div class="button-group">
+                        <button id="randomTreeBtn" class="btn btn-secondary">
+                            <i class="fas fa-random"></i> Random Tree
+                        </button>
+                        <button id="clearTreeBtn" class="btn btn-warning">
+                            <i class="fas fa-eraser"></i> Clear All
+                        </button>
+                        <button id="balanceTreeBtn" class="btn btn-info">
+                            <i class="fas fa-balance-scale"></i> Balance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-mouse-pointer"></i> Selected Node</h3>
+                    <div class="selected-info">
+                        <div class="info-item">
+                            <span>Value:</span>
+                            <span id="selectedValue" class="value">None</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Depth:</span>
+                            <span id="selectedDepth" class="value">0</span>
+                        </div>
+                        <div class="info-item">
+                            <span>Children:</span>
+                            <span id="selectedChildren" class="value">0</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button id="insertLeftBtn" class="btn btn-success">
+                            <i class="fas fa-arrow-left"></i> Insert Left
+                        </button>
+                        <button id="insertRightBtn" class="btn btn-primary">
+                            <i class="fas fa-arrow-right"></i> Insert Right
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-search"></i> Search</h3>
+                    <div class="search-group">
+                        <input type="number" id="searchValue" placeholder="Search value">
+                        <button id="searchBtn" class="btn btn-info">
+                            <i class="fas fa-search"></i> Find
+                        </button>
+                    </div>
+                    <div class="button-group">
+                        <button id="findMinBtn" class="btn btn-secondary">
+                            <i class="fas fa-arrow-down"></i> Find Min
+                        </button>
+                        <button id="findMaxBtn" class="btn btn-secondary">
+                            <i class="fas fa-arrow-up"></i> Find Max
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Canvas Area -->
+            <div class="canvas-area">
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="treeCanvas"></canvas>
+                    
+                    <!-- Zoom Controls -->
+                    <div class="zoom-controls">
+                        <button id="zoomInBtn" class="zoom-btn">
+                            <i class="fas fa-search-plus"></i>
+                        </button>
+                        <div class="zoom-level">
+                            <span id="zoomValue">100%</span>
+                        </div>
+                        <button id="zoomOutBtn" class="zoom-btn">
+                            <i class="fas fa-search-minus"></i>
+                        </button>
+                    </div>
+
+                    <!-- Navigation Controls -->
+                    <div class="nav-controls">
+                        <button id="panUpBtn" class="nav-btn">
+                            <i class="fas fa-arrow-up"></i>
+                        </button>
+                        <div class="nav-row">
+                            <button id="panLeftBtn" class="nav-btn">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <button id="centerTreeBtn" class="nav-btn center">
+                                <i class="fas fa-bullseye"></i>
+                            </button>
+                            <button id="panRightBtn" class="nav-btn">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                        <button id="panDownBtn" class="nav-btn">
+                            <i class="fas fa-arrow-down"></i>
+                        </button>
+                    </div>
+
+                    <!-- View Controls -->
+                    <div class="view-controls">
+                        <button id="resetViewBtn" class="view-btn">
+                            <i class="fas fa-sync-alt"></i> Reset View
+                        </button>
+                        <button id="fitTreeBtn" class="view-btn">
+                            <i class="fas fa-expand"></i> Fit to View
+                        </button>
+                    </div>
+
+                    <!-- Canvas Info -->
+                    <div class="canvas-info">
+                        <div class="coordinates">
+                            <span>X: <span id="mouseX">0</span></span>
+                            <span>Y: <span id="mouseY">0</span></span>
+                        </div>
+                        <div class="hint">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Drag to pan • Scroll to zoom • Click nodes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel -->
+            <div class="right-panel">
+                <div class="panel-section">
+                    <h3><i class="fas fa-sitemap"></i> Traversals</h3>
+                    <div class="traversal-buttons">
+                        <button id="inorderBtn" class="btn btn-traversal">
+                            <i class="fas fa-arrow-right"></i> Inorder
+                        </button>
+                        <button id="preorderBtn" class="btn btn-traversal">
+                            <i class="fas fa-arrow-down"></i> Preorder
+                        </button>
+                        <button id="postorderBtn" class="btn btn-traversal">
+                            <i class="fas fa-arrow-up"></i> Postorder
+                        </button>
+                        <button id="levelorderBtn" class="btn btn-traversal">
+                            <i class="fas fa-layer-group"></i> Level Order
+                        </button>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-tachometer-alt"></i> Animation Speed</h3>
+                    <div class="speed-control">
+                        <input type="range" id="speedSlider" min="100" max="2000" value="800">
+                        <div class="speed-value">
+                            <span id="speedValue">800ms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-chart-bar"></i> Tree Statistics</h3>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Nodes</span>
+                            <span id="nodeCount" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Tree Height</span>
+                            <span id="treeHeight" class="stat-value">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Balance Factor</span>
+                            <span id="balanceFactor" class="stat-value">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3><i class="fas fa-list-ol"></i> Traversal Path</h3>
+                    <div id="traversalOutput" class="output-box">
+                        <p class="placeholder">Traversal sequence will appear here...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="shortcuts">
+                <span><kbd>Space</kbd> + Drag = Pan</span>
+                <span><kbd>Wheel</kbd> = Zoom</span>
+                <span><kbd>Delete</kbd> = Delete Selected</span>
+                <span><kbd>R</kbd> = Random Tree</span>
+            </div>
+            <div class="legend">
+                <span><i class="fas fa-circle normal"></i> Normal</span>
+                <span><i class="fas fa-circle selected"></i> Selected</span>
+                <span><i class="fas fa-circle visited"></i> Visited</span>
+                <span><i class="fas fa-circle found"></i> Found</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

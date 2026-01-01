@@ -1,0 +1,11 @@
+{
+  "name": "binary-tree-focus",
+  "version": "3.0.0",
+  "description": "Focus-mode binary tree visualization with large canvas",
+  "scripts": {
+    "start": "live-server --port=3000"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
